@@ -45,16 +45,18 @@ jobs:
             alps: OFF
 
           # ---- legacy ALPSCore compat layer (EDLIB_WITH_ALPSCORE=ON) ----
-          # Non-blocking: ALPSCore upstream does not build on modern GCC.
-          - name: gcc / serial / Release / alpscore
-            cxx: g++
+          # Pinned to g++-13: ALPSCore's upstream source does not compile on the
+          # runners' GCC 15 (stricter template two-phase lookup; upstream issue
+          # ALPSCore/ALPSCore#672). allow_failure kept as a backstop.
+          - name: gcc-13 / serial / Release / alpscore
+            cxx: g++-13
             mpi: OFF
             build_type: Release
             alps: ON
             allow_failure: true
 
-          - name: gcc / MPI / Release / alpscore
-            cxx: g++
+          - name: gcc-13 / MPI / Release / alpscore
+            cxx: g++-13
             mpi: ON
             build_type: Release
             alps: ON
@@ -76,7 +78,7 @@ jobs:
             libeigen3-dev \
             libblas-dev liblapack-dev \
             libopenmpi-dev openmpi-bin \
-            clang
+            clang g++-13
 
       # -----------------------------------------------------------------------
       # ALPSCore (only needed for the legacy compat layer; built from source,
