@@ -144,7 +144,6 @@ endif()
 option(Testing "Enable testing" OFF)
 if(Testing)
     include(EnableGtests)
-    include_directories(${GTEST_INCLUDE_DIR})
     enable_testing()
 
     # Core-only tests: build and run regardless of EDLIB_WITH_ALPSCORE.
